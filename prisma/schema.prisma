@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  bookingCode String   @unique
+  venueId     String
+  venueName   String
+  fullName    String
+  phone       String
+  email       String
+  eventType   String
+  eventDate   DateTime
+  guestCount  Int
+  message     String?
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
